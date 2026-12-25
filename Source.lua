@@ -3,12 +3,12 @@ local redzlib = loadstring(game:HttpGet("https://raw.githubusercontent.com/tbao1
 
 -- Create the main window
 local Window = redzlib:MakeWindow({
-    Title = "Example Hub",
-    SubTitle = "by YourNameHere",
-    SaveFolder = "ExampleHubConfig"
+    Title = "mybloxboxhub",
+    SubTitle = "by mv3268732",
+    SaveFolder = "mybloxboxhub_config"
 })
 
--- Add a minimize button with original Redz asset
+-- Minimize button
 Window:AddMinimizeButton({
     Button = {
         Image = "rbxassetid://71014873973869",
@@ -19,43 +19,37 @@ Window:AddMinimizeButton({
     }
 })
 
--- First tab: Discord invite
-local DiscordInviteTab = Window:MakeTab({"Discord Example Invite", "mail"})
-
-DiscordInviteTab:AddDiscordInvite({
-    Name = "Example Discord Invite",
-    Description = "This is an Example discord invite",
+-- Community / Info tab
+local CommunityTab = Window:MakeTab({"Community", "mail"})
+CommunityTab:AddDiscordInvite({
+    Name = "Project Community",
+    Description = "Updates and notes for mybloxboxhub",
     Logo = "rbxassetid://18751483361",
     Invite = "https://discord.gg/example"
 })
 
--- Second tab: First Tab with dice icon
-local FirstTab = Window:MakeTab({"First Tab", "dice-1"})
+-- Main controls tab
+local MainTab = Window:MakeTab({"Main", "dice-1"})
+Window:SelectTab(MainTab)
 
--- Select "First Tab" by default
-Window:SelectTab(FirstTab)
-
-FirstTab:AddButton({"Example Button (prints <font color='rgb(88, 101, 242)'>Hello World</font>)", function(Value)
-print("Hello World!")
-end})
-
-local LolToggle = FirstTab:AddToggle({
-  Name = "Toggle",
-  Description = "Prints the state of the toggle (<font color='rgb(0, 255, 0)'>On</font> or <font color='rgb(255, 0, 0)'>Off</font>)",
-  Default = false 
-})
-LolToggle:Callback(function(Value)
-    if Value then
-        print("The toggle is On")
-    else
-        print("The toggle is Off")
+MainTab:AddButton({
+    "Test Button (<font color='rgb(88, 101, 242)'>Hello World</font>)",
+    function()
+        print("Hello World!")
     end
+})
+
+local SampleToggle = MainTab:AddToggle({
+    Name = "Sample Toggle",
+    Description = "Prints state (<font color='rgb(0, 255, 0)'>On</font> / <font color='rgb(255, 0, 0)'>Off</font>)",
+    Default = false
+})
+SampleToggle:Callback(function(Value)
+    print("Toggle is:", Value and "On" or "Off")
 end)
 
--- Add speed slider (prints value up to 300, increases by 5)
--- Add slider with updated name and formatting
-FirstTab:AddSlider({
-    Name = "Slider Example (prints the sliders <font color='rgb(255, 255, 0)'>value</font>)",
+MainTab:AddSlider({
+    Name = "Sample Slider",
     Min = 1,
     Max = 300,
     Increase = 5,
@@ -65,36 +59,30 @@ FirstTab:AddSlider({
     end
 })
 
--- Third tab: Second Tab with dice-2 icon
-local SecondTab = Window:MakeTab({"Second Tab", "dice-2"})
-
--- Add section before paragraph
-local Section = SecondTab:AddSection({"Example Section"})
-
--- Add paragraph
-local Paragraph = SecondTab:AddParagraph({
-    "Example Paragraph", 
-    "This is an Example Paragraph\nThis is the second line of the paragraph."
+-- Settings / playground tab
+local SettingsTab = Window:MakeTab({"Settings", "dice-2"})
+SettingsTab:AddSection({"Notes"})
+SettingsTab:AddParagraph({
+    "Starter Notes",
+    "UI template in progress.\nAdd new controls here as you learn."
 })
 
--- Add dropdown
-local Dropdown = SecondTab:AddDropdown({
-    Name = "Example Drop-down",
-    Description = "Prints the drop-down",
+SettingsTab:AddDropdown({
+    Name = "Sample Dropdown",
+    Description = "Prints the selected option",
     Options = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"},
     Default = "2",
-    Flag = "dropdown teste",
-    Callback = function(D)
-        print("Selected value:", D)
+    Flag = "sample_dropdown",
+    Callback = function(selected)
+        print("Selected value:", selected)
     end
 })
 
--- Add textbox
-local TextBox = SecondTab:AddTextBox({
-    Name = "Textbox Example",
-    Description = "Prints whatever you type in textbox", 
-    PlaceholderText = "Type Anything You Can Imagine",
-    Callback = function(Text)
-        print(Text)
+SettingsTab:AddTextBox({
+    Name = "Sample TextBox",
+    Description = "Prints whatever you type",
+    PlaceholderText = "Type something...",
+    Callback = function(text)
+        print(text)
     end
 })
