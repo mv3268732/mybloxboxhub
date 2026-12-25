@@ -14,18 +14,17 @@ local redzlib =
 loadstring(game:HttpGet("https://raw.githubusercontent.com/REDzHUB/RedzLibV5/main/
 Source.Lua"))()
 local Window = redzlib:MakeWindow({
-  Title = "redz Hub : Blox Fruits",
-  SubTitle = "by redz9999",
-  SaveFolder = "redz Hub | Blox Fruits.lua"
+  Title = "My Hub Name : Blox Fruits",   -- Change this
+  SubTitle = "by YourName",              -- Change this
+  SaveFolder = "MyHub | Blox Fruits.lua" -- Change this
 })
 local AFKOptions = {}
 local Discord = Window:MakeTab({"Discord", "Info"})
 Discord:AddDiscordInvite({
-  Name = "redz Hub | Community",
-  Description = "Join our discord community to receive information about the next 
-update",
-  Logo = "rbxassetid://15298567397",
-  Invite = "https://discord.gg/7aR7kNVt4g"
+  Name = "My Hub | Community",           -- Your server name
+  Description = "Join for updates!",     -- Your description
+  Logo = "rbxassetid://YOUR_IMAGE_ID",   -- Optional: your Roblox decal ID
+  Invite = "https://discord.gg/GnfRFsjsW" -- Your invite link
 })
 local MainFarm = Window:MakeTab({"Farm", "Home"})
 if Sea3 then
@@ -2865,6 +2864,6 @@ task.spawn(function()
     end
   end)
   
-  hookfunction(error, function()end)
-  hookfunction(warn, function()end)
+  -- hookfunction(error, function()end)
+  -- hookfunction(warn, function()end)
 end)
